@@ -47,6 +47,7 @@ import {
 import { CompactNodeCard } from "./CompactNodeCard";
 import { MiniNodeCard } from "./MiniNodeCard";
 import { NodeCard } from "./NodeCard";
+import { NodeGlobe } from "./NodeGlobe";
 import { NodeListView } from "./NodeListView";
 import { RegionTabs } from "./RegionTabs";
 import { RenewalReminder } from "./RenewalReminder";
@@ -443,7 +444,7 @@ export function NodeGrid() {
       ),
     [allMeta, me?.logged_in, hiddenUuids],
   );
-  const renewalNodes = useMemo<RenewalReminderSource[]>(() => {
+  const visibleNodesWithStatus = useMemo(() => {
     const onlineByUuid = new Map(
       nodeOnlineSummaries.map((node) => [node.uuid, node.online]),
     );
@@ -764,7 +765,7 @@ export function NodeGrid() {
           renewalReminderDays={
             themeSettings.isReady ? themeSettings.renewalReminderDays : 0
           }
-          renewalNodes={renewalNodes}
+          renewalNodes={visibleNodesWithStatus}
           costSummary={costSummary}
           costLoading={costLoading}
           costRatesMissing={costRatesMissing}
@@ -777,6 +778,7 @@ export function NodeGrid() {
           assetRatingLabels={themeSettings.assetRatingLabels}
         />
       )}
+      {showHomeOverview && hasNodes && <NodeGlobe nodes={visibleNodesWithStatus} />}
     </>
   );
 
