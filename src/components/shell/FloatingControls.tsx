@@ -1,5 +1,5 @@
 import { t, type MessageKey } from "@/i18n";
-import { lazy, Suspense, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { AlertTriangle, ChevronLeft, ChevronRight, Grid3x3, LayoutGrid, List, Monitor, Palette, Rows3, Settings, SlidersHorizontal, Sun, Moon } from "lucide-react";
 import { Link } from "react-router-dom";
 import { usePreferences } from "@/hooks/usePreferences";
@@ -11,10 +11,7 @@ import { getAdminUrl } from "@/services/cfsm/config";
 import type { NodeViewMode } from "@/utils/themeSettings";
 import { readQuickControlsExpanded, writeQuickControlsExpanded } from "@/utils/quickControlsStorage";
 import { clsx } from "clsx";
-
-const MetricColorPicker = lazy(() =>
-  import("./MetricColorPicker").then((module) => ({ default: module.MetricColorPicker })),
-);
+import { MetricColorPicker } from "./MetricColorPicker";
 
 // 悬浮球切换按钮展示"下一档"的图标/文案(点击后会切到的视图),而不是当前视图——
 // 与 ThemeManage 里 NODE_VIEW_MODE_OPTIONS 的图标语义保持一致。
@@ -182,9 +179,7 @@ export function FloatingControls({
           </button>
         </div>
         {showColorPicker && colorsMounted && (
-          <Suspense fallback={null}>
-            <MetricColorPicker hidden={collapsed || !colorsOpen} />
-          </Suspense>
+          <MetricColorPicker hidden={collapsed || !colorsOpen} />
         )}
         {showSyncWarning && !collapsed && !colorsOpen && (
           <div className="floating-controls-sync-warning pointer-events-none flex items-center gap-2 rounded-full border border-[color-mix(in_srgb,var(--status-offline)_32%,transparent)] bg-[color-mix(in_srgb,var(--surface-a)_90%,transparent)] px-3 py-1 text-[11px] font-medium text-[var(--status-offline)] shadow-[0_10px_25px_-18px_rgba(0,0,0,0.8)] backdrop-blur">
